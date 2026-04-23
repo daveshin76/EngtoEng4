@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반응형 단어장</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-color: #f8f9fa;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .vocab-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* 기본 데스크탑용 테이블 스타일 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .word { font-weight: bold; color: #d35400; font-size: 1.1em; }
+        .pos-meaning { font-weight: 500; color: #2980b9; }
+
+        /* 모바일용 반응형 디자인 (Media Query) */
+        @media screen and (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block; /* 표 형식을 해제하고 블록화 */
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tr {
+                margin-bottom: 15px;
+                background: white;
+                border: 1px solid var(--border-color);
+                border-radius: 10px;
+                padding: 10px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            }
+
+            td {
+                border: none;
+                position: relative;
+                padding-left: 50% !important; /* 라벨 공간 확보 */
+                text-align: right;
+                border-bottom: 1px dashed #eee;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+
+            /* 각 항목 앞에 라벨(제목) 추가 */
+            td::before {
+                position: absolute;
+                left: 15px;
+                width: 45%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-weight: bold;
+                color: #7f8c8d;
+            }
+
+            td:nth-of-type(1)::before { content: "단어"; }
+            td:nth-of-type(2)::before { content: "품사/뜻"; }
+            td:nth-of-type(3)::before { content: "영문 정의"; }
+            td:nth-of-type(4)::before { content: "한국어 정의"; }
+
+            .word, .pos-meaning {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="vocab-container">
+    <h2>Vocabulary Study List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>단어 (Word)</th>
+                <th>품사 및 뜻</th>
+                <th>영문 정의</th>
+                <th>한국어 정의</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="word">aquarium</td>
+                <td class="pos-meaning">n. 수족관</td>
+                <td>a glass container in which fish and other water creatures can be kept</td>
+                <td>물고기나 다른 수중 생물들을 기를 수 있는 유리 용기</td>
+            </tr>
+            <tr>
+                <td class="word">at the same time</td>
+                <td class="pos-meaning">동시에</td>
+                <td>two or more things happening together</td>
+                <td>둘 이상의 일이 함께 일어나는 것</td>
+            </tr>
+            <tr>
+                <td class="word">blog</td>
+                <td class="pos-meaning">n. 블로그</td>
+                <td>a website on which one person or group puts new information regularly</td>
+                <td>한 사람이나 집단이 새로운 정보를 정기적으로 올리는 웹사이트</td>
+            </tr>
+            <tr>
+                <td class="word">ceremony</td>
+                <td class="pos-meaning">n. 의식</td>
+                <td>an important event that includes a set of formal or traditional actions</td>
+                <td>일련의 공식적이거나 전통적인 행동을 포함하는 중요한 행사</td>
+            </tr>
+            <tr>
+                <td class="word">chance</td>
+                <td class="pos-meaning">n. 기회</td>
+                <td>a good time for you to do something</td>
+                <td>무언가를 할 수 있는 좋은 시간</td>
+            </tr>
+            <tr>
+                <td class="word">cleanup</td>
+                <td class="pos-meaning">n. 대청소</td>
+                <td>the act of cleaning something</td>
+                <td>무언가를 깨끗하게 치우는 행위</td>
+            </tr>
+            <tr>
+                <td class="word">dolphin</td>
+                <td class="pos-meaning">n. 돌고래</td>
+                <td>a sea animal that looks like a large fish with a pointed mouth</td>
+                <td>뾰족한 입을 가진 큰 물고기처럼 생긴 바다 동물</td>
+            </tr>
+            <tr>
+                <td class="word">emotional</td>
+                <td class="pos-meaning">a. 감정적인</td>
+                <td>showing strong feelings to other people</td>
+                <td>다른 사람들에게 강한 감정을 보여주는 것</td>
+            </tr>
+            <tr>
+                <td class="word">endangered</td>
+                <td class="pos-meaning">a. 멸종 위기에 처한</td>
+                <td>in danger of disappearing because there are very few now alive</td>
+                <td>현재 살아있는 개체 수가 매우 적어서 사라질 위험에 처한</td>
+            </tr>
+            <tr>
+                <td class="word">experience</td>
+                <td class="pos-meaning">n. 경험</td>
+                <td>knowledge or skill that you get from doing, seeing, or feeling things</td>
+                <td>무언가를 하거나, 보거나, 느끼면서 얻게 되는 지식이나 기술</td>
+            </tr>
+            <tr>
+                <td class="word">fishing net</td>
+                <td class="pos-meaning">n. 고기잡이 그물</td>
+                <td>something made of strings or wires used for catching fish or animals</td>
+                <td>물고기나 동물을 잡기 위해 끈이나 철사로 만든 것</td>
+            </tr>
+            <tr>
+                <td class="word">global</td>
+                <td class="pos-meaning">a. 지구의</td>
+                <td>relating to the whole world</td>
+                <td>전 세계와 관련된</td>
+            </tr>
+            <tr>
+                <td class="word">issue</td>
+                <td class="pos-meaning">n. 문제, 사안</td>
+                <td>a subject or problem that people are thinking and talking about</td>
+                <td>사람들이 생각하고 이야기하는 주제나 문제</td>
+            </tr>
+            <tr>
+                <td class="word">luckily</td>
+                <td class="pos-meaning">adv. 운좋게도</td>
+                <td>because of good luck</td>
+                <td>행운 덕분에</td>
+            </tr>
+            <tr>
+                <td class="word">quite</td>
+                <td class="pos-meaning">adv. 꽤, 상당히</td>
+                <td>to a large degree</td>
+                <td>상당한 정도로</td>
+            </tr>
+            <tr>
+                <td class="word">run an errand</td>
+                <td class="pos-meaning">심부름하다</td>
+                <td>to go somewhere to do a small task for someone</td>
+                <td>누군가를 위해 작은 일을 하러 어딘가에 가다</td>
+            </tr>
+            <tr>
+                <td class="word">search</td>
+                <td class="pos-meaning">v. 찾다</td>
+                <td>to try to find someone or something by looking very carefully</td>
+                <td>매우 주의 깊게 살펴봄으로써 누군가나 무언가를 찾으려 노력하다</td>
+            </tr>
+            <tr>
+                <td class="word">survive</td>
+                <td class="pos-meaning">v. 살아남다</td>
+                <td>to continue to live after a dangerous situation</td>
+                <td>사고나 질병 같은 위험한 상황 이후에도 계속해서 살아가다</td>
+            </tr>
+            <tr>
+                <td class="word">take part in</td>
+                <td class="pos-meaning">~에 참여하다</td>
+                <td>to do something together with other people</td>
+                <td>활동, 토론 등에 함께함으로써 다른 사람들과 무언가를 같이 하다</td>
+            </tr>
+            <tr>
+                <td class="word">various</td>
+                <td class="pos-meaning">a. 다양한</td>
+                <td>many different types of something</td>
+                <td>어떤 것의 여러 가지 다른 종류들</td>
+            </tr>
+            <tr>
+                <td class="word">wave</td>
+                <td class="pos-meaning">v. 손을 흔들다</td>
+                <td>to move a hand from side to side in the air</td>
+                <td>보통 인사하기 위해 손을 공중에 이리저리 움직이다</td>
+            </tr>
+            <tr>
+                <td class="word">wild</td>
+                <td class="pos-meaning">n. 야생, 대자연</td>
+                <td>natural areas that are far away from towns</td>
+                <td>마을에서 멀리 떨어진 자연 지역</td>
+            </tr>
+            <tr>
+                <td class="word">wonderful</td>
+                <td class="pos-meaning">a. 아주 멋진</td>
+                <td>very good</td>
+                <td>아주 좋은</td>
+            </tr>
+            <tr>
+                <td class="word">airport</td>
+                <td class="pos-meaning">n. 공항</td>
+                <td>a place where airplanes take off and land</td>
+                <td>비행기가 이착륙하는 장소</td>
+            </tr>
+            <tr>
+                <td class="word">apologize</td>
+                <td class="pos-meaning">v. 사과하다</td>
+                <td>to tell someone that you are sorry</td>
+                <td>무언가 잘못을 했다는 것에 대해 누군가에게 미안하다고 말하다</td>
+            </tr>
+            <tr>
+                <td class="word">arrival</td>
+                <td class="pos-meaning">n. 도착</td>
+                <td>the act of arriving somewhere</td>
+                <td>어딘가에 도착하는 행위</td>
+            </tr>
+            <tr>
+                <td class="word">capital</td>
+                <td class="pos-meaning">n. 수도</td>
+                <td>an important city that is the center of government</td>
+                <td>한 국가의 정부 중심지가 되는 중요한 도시</td>
+            </tr>
+            <tr>
+                <td class="word">casual</td>
+                <td class="pos-meaning">a. 평상시의</td>
+                <td>not formal or not for a formal situation</td>
+                <td>격식을 차리지 않거나 공식적인 상황을 위한 것이 아닌</td>
+            </tr>
+            <tr>
+                <td class="word">communicate</td>
+                <td class="pos-meaning">v. 의사소통하다</td>
+                <td>to share information with others</td>
+                <td>말하기, 쓰기 등을 통해 다른 이들과 정보를 나누다</td>
+            </tr>
+            <tr>
+                <td class="word">emoji</td>
+                <td class="pos-meaning">n. 이모지</td>
+                <td>a small digital image used to show a feeling</td>
+                <td>감정이나 아이디어를 보여주기 위해 사용되는 디지털 이미지</td>
+            </tr>
+            <tr>
+                <td class="word">expression</td>
+                <td class="pos-meaning">n. 표현</td>
+                <td>something you say/do to show thoughts/feelings</td>
+                <td>당신의 생각이나 감정을 보여주기 위해 행동하는 것</td>
+            </tr>
+            <tr>
+                <td class="word">gift</td>
+                <td class="pos-meaning">n. 선물</td>
+                <td>something that you give to someone as a present</td>
+                <td>누군가에게 선물로 주는 것</td>
+            </tr>
+            <tr>
+                <td class="word">in addition</td>
+                <td class="pos-meaning">게다가</td>
+                <td>used for adding information to a statement</td>
+                <td>진술에 정보를 추가할 때 사용됨</td>
+            </tr>
+            <tr>
+                <td class="word">loud</td>
+                <td class="pos-meaning">a./adv. 큰/크게</td>
+                <td>making a sound that is very strong or high</td>
+                <td>매우 강하거나 높은 소리를 내는 / 큰 볼륨으로</td>
+            </tr>
+            <tr>
+                <td class="word">meaning</td>
+                <td class="pos-meaning">n. 의미, 뜻</td>
+                <td>the thing or idea that a word shows</td>
+                <td>단어, 표현, 신호가 나타내는 사물이나 아이디어</td>
+            </tr>
+            <tr>
+                <td class="word">misunderstanding</td>
+                <td class="pos-meaning">n. 오해, 착오</td>
+                <td>a situation where someone is confused</td>
+                <td>누군가가 무언가에 대해 혼란스러워하는 상황</td>
+            </tr>
+            <tr>
+                <td class="word">probably</td>
+                <td class="pos-meaning">adv. 아마</td>
+                <td>used to say that something is likely to happen</td>
+                <td>무언가가 일어날 가능성이 높다고 말할 때 사용됨</td>
+            </tr>
+            <tr>
+                <td class="word">repeat</td>
+                <td class="pos-meaning">v. 반복하다</td>
+                <td>to say, tell, or do something again</td>
+                <td>무언가를 다시 말하거나 행하다</td>
+            </tr>
+            <tr>
+                <td class="word">sensitive</td>
+                <td class="pos-meaning">a. 민감한</td>
+                <td>easily changed or hurt by things around you</td>
+                <td>주변의 것들에 의해 쉽게 상처받는</td>
+            </tr>
+            <tr>
+                <td class="word">simple</td>
+                <td class="pos-meaning">a. 간단한</td>
+                <td>easy to understand or do, not difficult</td>
+                <td>이해하거나 하기 쉬운, 어렵지 않은</td>
+            </tr>
+            <tr>
+                <td class="word">spell</td>
+                <td class="pos-meaning">v. 철자를 말하다</td>
+                <td>to say or write each of a word in the right order</td>
+                <td>단어의 각 철자를 순서대로 말하거나 쓰다</td>
+            </tr>
+            <tr>
+                <td class="word">wonder</td>
+                <td class="pos-meaning">v. 궁금하다</td>
+                <td>to think about something because you are curious</td>
+                <td>더 알고 싶어서 무언가에 대해 생각하다</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
